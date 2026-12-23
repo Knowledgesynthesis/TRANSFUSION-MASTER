@@ -1,261 +1,95 @@
-import { Link } from 'react-router-dom'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import {
-  Dna,
-  TestTube,
-  Droplet,
-  GitMerge,
-  AlertTriangle,
-  Baby,
-  Activity,
-  Users,
-  Shield,
-  Briefcase,
-  Calculator,
-  BookOpen,
-} from 'lucide-react'
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import { useProgress } from '@/store/progress';
+import { topicMastery } from '@/lib/mastery';
+import { PILLARS, PILLAR_ORDER as ORDER, TOPICS } from '@/content/topics';
+import { QUESTIONS } from '@/content/questions';
+import { CASES } from '@/content/cases';
+import { NOTES } from '@/content/notes';
+import { Card } from '@/components/ui/Card';
+import { Ring } from '@/components/ui/Ring';
+import { TopicIcon } from '@/components/ui/TopicIcon';
 
-const modules = [
-  {
-    id: 'foundations',
-    title: 'Foundations of Immunohematology',
-    description: 'RBC antigens, antibody types, hemolysis patterns, DAT/IAT',
-    icon: Dna,
-    color: 'text-blue-500',
-    route: '/foundations',
-  },
-  {
-    id: 'pretransfusion',
-    title: 'Pre-Transfusion Testing',
-    description: 'Type & screen, antibody identification, crossmatch logic',
-    icon: TestTube,
-    color: 'text-purple-500',
-    route: '/pretransfusion',
-  },
-  {
-    id: 'components',
-    title: 'Blood Components & Modifications',
-    description: 'PRBCs, platelets, plasma, irradiated, washed, leukoreduced',
-    icon: Droplet,
-    color: 'text-red-500',
-    route: '/components',
-  },
-  {
-    id: 'compatibility',
-    title: 'Compatibility & Special Matching',
-    description: 'ABO compatibility, Rh logic, antigen-negative selection',
-    icon: GitMerge,
-    color: 'text-green-500',
-    route: '/compatibility',
-  },
-  {
-    id: 'reactions',
-    title: 'Transfusion Reactions',
-    description: 'AHTR, FNHTR, TRALI, TACO, delayed reactions, workups',
-    icon: AlertTriangle,
-    color: 'text-orange-500',
-    route: '/reactions',
-    badge: 'Core',
-  },
-  {
-    id: 'pediatrics',
-    title: 'Pediatric & Neonatal Transfusion',
-    description: 'Neonatal alloimmune hemolysis, DAT-positive newborns, exchange transfusion',
-    icon: Baby,
-    color: 'text-pink-500',
-    route: '/pediatrics',
-  },
-  {
-    id: 'apheresis',
-    title: 'Apheresis',
-    description: 'Therapeutic apheresis, TTP, plasma exchange, donor apheresis',
-    icon: Activity,
-    color: 'text-cyan-500',
-    route: '/apheresis',
-  },
-  {
-    id: 'donor',
-    title: 'Donor Screening',
-    description: 'Donor eligibility, infectious disease testing, NAT logic',
-    icon: Users,
-    color: 'text-indigo-500',
-    route: '/donor',
-  },
-  {
-    id: 'hemovigilance',
-    title: 'Hemovigilance & Quality',
-    description: 'Error reporting, reaction tracking, temperature monitoring',
-    icon: Shield,
-    color: 'text-yellow-500',
-    route: '/hemovigilance',
-  },
-  {
-    id: 'cases',
-    title: 'Integrated Decision-Making',
-    description: 'Full transfusion cases from pre-transfusion to post-reaction',
-    icon: Briefcase,
-    color: 'text-teal-500',
-    route: '/cases',
-  },
-]
+const CHANGED: string[] = [
+  'Breakpoints move: EUCAST now reads I as "susceptible, increased exposure" rather than intermediate, and the ciprofloxacin breakpoint for Pseudomonas aeruginosa fell, so an MIC of 0.5 mg/L is no longer susceptible.',
+  'Methicillin resistance is called from cefoxitin, not oxacillin, and methicillin-resistant Staphylococcus aureus resists every beta-lactam except ceftaroline and ceftobiprole.',
+  'Tuberculosis resistance follows the 2021 definitions: pre-extensively drug-resistant adds fluoroquinolone resistance and extensively drug-resistant adds a Group A drug, with injectable agents gone from the definition. Xpert MTB/RIF Ultra answers in under 80 minutes and reports a trace result.',
+  'Candidozyma auris needs a single room with contact precautions for the whole stay and a disinfectant with a claim against it, because quaternary ammonium products fail. Older identification systems misname it.',
+  'Histoplasma is no longer a river-valley organism: CDC maps put it above threshold in nearly every state, and the same holds for Blastomyces and Coccidioides.',
+  'Cryptococcal antigen on serum or cerebrospinal fluid has replaced India ink, which misses up to a seventh of cases.',
+  'Clostridioides difficile is tested only on unformed stool, through a multistep algorithm, with no repeat inside 7 days and no testing under a year of age, where carriage is common.',
+  'Congenital cytomegalovirus is proven only by saliva or urine testing inside the first 21 days of life, with a positive saliva result confirmed on urine.',
+  'Syndromic panels need reading, not trusting: the meningitis and encephalitis panel misses targets that culture finds, and the gastrointestinal panel reports organisms that still have to be cultured for public health.',
+  'The FDA rule that would have regulated laboratory-developed tests was vacated in 2025, so verification and validation stay with the laboratory.',
+];
 
-const tools = [
-  {
-    title: 'ABO Compatibility Simulator',
-    description: 'Explore RBC/Plasma compatibility matrices',
-    icon: Calculator,
-    route: '/tools/abo-compatibility',
-  },
-  {
-    title: 'Antibody Screen Interpreter',
-    description: 'Evaluate positive antibody screens',
-    icon: TestTube,
-    route: '/tools/antibody-screen',
-  },
-  {
-    title: 'Reaction Classifier',
-    description: 'Identify transfusion reaction types',
-    icon: AlertTriangle,
-    route: '/tools/reaction-classifier',
-  },
-  {
-    title: 'Product Selector',
-    description: 'Choose appropriate product modifications',
-    icon: Droplet,
-    route: '/tools/product-selector',
-  },
-]
+export default function Home() {
+  const p = useProgress();
+  const ms = TOPICS.map((t) => ({ t, v: topicMastery(t.id, p) }));
+  const overall = ms.reduce((a, m) => a + m.v, 0) / ms.length;
+  const right = Object.entries(p.answers).filter(([, v]) => v).length;
+  const next = ms.find((m) => m.v < 0.7)?.t ?? TOPICS[0];
 
-export function Home() {
   return (
-    <div className="space-y-8">
-      {/* Hero Section */}
-      <div className="text-center space-y-4 py-8">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
-          Transfusion Master
-        </h1>
-        <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-          From pre-transfusion to post-reaction workup. Master transfusion medicine
-          for pathology residents and fellows.
-        </p>
-      </div>
-
-      {/* Quick Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card>
-          <CardContent className="pt-6 text-center">
-            <div className="text-3xl font-bold text-primary">10</div>
-            <div className="text-sm text-muted-foreground">Modules</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-6 text-center">
-            <div className="text-3xl font-bold text-primary">4</div>
-            <div className="text-sm text-muted-foreground">Interactive Tools</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-6 text-center">
-            <div className="text-3xl font-bold text-primary">100+</div>
-            <div className="text-sm text-muted-foreground">Practice Questions</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-6 text-center">
-            <div className="text-3xl font-bold text-primary">0</div>
-            <div className="text-sm text-muted-foreground">Tracking</div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Modules Section */}
-      <div id="modules" className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-3xl font-bold">Learning Modules</h2>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {modules.map((module) => {
-            const Icon = module.icon
-            return (
-              <Link key={module.id} to={module.route}>
-                <Card className="h-full hover:bg-accent transition-colors cursor-pointer">
-                  <CardHeader>
-                    <div className="flex items-start justify-between">
-                      <Icon className={`h-8 w-8 ${module.color}`} />
-                      {module.badge && (
-                        <Badge variant="default">{module.badge}</Badge>
-                      )}
-                    </div>
-                    <CardTitle className="text-xl">{module.title}</CardTitle>
-                    <CardDescription>{module.description}</CardDescription>
-                  </CardHeader>
-                </Card>
-              </Link>
-            )
-          })}
-        </div>
-      </div>
-
-      {/* Interactive Tools Section */}
-      <div className="space-y-4">
-        <h2 className="text-3xl font-bold">Interactive Tools</h2>
-        <div className="grid gap-4 md:grid-cols-2">
-          {tools.map((tool) => {
-            const Icon = tool.icon
-            return (
-              <Link key={tool.title} to={tool.route}>
-                <Card className="h-full hover:bg-accent transition-colors cursor-pointer">
-                  <CardHeader>
-                    <div className="flex items-center gap-4">
-                      <Icon className="h-6 w-6 text-primary" />
-                      <div className="flex-1">
-                        <CardTitle className="text-lg">{tool.title}</CardTitle>
-                        <CardDescription>{tool.description}</CardDescription>
-                      </div>
-                    </div>
-                  </CardHeader>
-                </Card>
-              </Link>
-            )
-          })}
-        </div>
-      </div>
-
-      {/* Assessment CTA */}
-      <Card className="bg-primary text-primary-foreground">
-        <CardHeader>
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <BookOpen className="h-12 w-12" />
-              <div>
-                <CardTitle className="text-2xl">Ready to Test Your Knowledge?</CardTitle>
-                <CardDescription className="text-primary-foreground/80">
-                  Session-only assessments with immediate feedback
-                </CardDescription>
-              </div>
+    <div className="space-y-6">
+      <Card className="relative overflow-hidden p-5 sm:p-7">
+        <div className="absolute -right-12 -top-12 h-52 w-52 rounded-full bg-primary/10" />
+        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
+          <div className="min-w-0 flex-1">
+            <h1 className="text-3xl font-bold tracking-tight">MicroPath Master</h1>
+            <p className="mt-2 max-w-xl text-muted-foreground">Clinical microbiology from the specimen to the report: stain a mixed smear and watch the cell walls decide, read plates drawn to scale with a ruler and a light, walk the identification trees from catalase to MALDI, grade acid-fast smears, measure eggs and read a malaria film, follow a yeast or a mould to its species, read MIC panels and zone diameters against named breakpoints, name the resistance mechanism behind a pattern, build the report the laboratory releases, and decide contaminant, colonizer or pathogen by specimen. Every number links to its source.</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Link to={`/learn/${next.id}`} className="inline-flex items-center gap-1 rounded-xl bg-primary px-4 py-2 font-medium text-primary-foreground">{overall > 0 ? 'Continue' : 'Start'}: {next.name} <ArrowRight className="h-4 w-4" /></Link>
+              <Link to="/practice" className="inline-flex items-center gap-1 rounded-xl border px-4 py-2 font-medium">Quiz me</Link>
             </div>
-            <Link to="/assessment">
-              <Button size="lg" variant="secondary">
-                Start Assessment
-              </Button>
-            </Link>
           </div>
-        </CardHeader>
+          <div className="flex items-center gap-3">
+            <Ring value={overall} size={96} stroke={9} label={`Mastery ${Math.round(overall * 100)}%`} />
+            <div className="text-sm text-muted-foreground"><div className="font-semibold text-foreground">Mastery</div>{right}/{QUESTIONS.length} questions<br />{Object.values(p.cases).filter(Boolean).length}/{CASES.length} cases</div>
+          </div>
+        </div>
       </Card>
 
-      {/* Disclaimer */}
-      <Card className="border-yellow-500/50 bg-yellow-500/10">
-        <CardContent className="pt-6">
-          <p className="text-sm text-center">
-            <strong>Educational Use Only:</strong> This application is designed for
-            educational purposes and is not intended for medical decision-making or
-            patient care. Always consult appropriate clinical resources and guidelines
-            for patient management.
-          </p>
-        </CardContent>
+      <div className="grid gap-4 md:grid-cols-2">
+        {ORDER.map((pid) => {
+          const pl = PILLARS[pid];
+          return (
+            <Card key={pid} className="min-w-0 p-4">
+              <div className="mb-3 flex items-baseline justify-between gap-4">
+                <h2 className="shrink-0 font-semibold" style={{ color: `hsl(${pl.hue} 60% 42%)` }}>{pl.name}</h2>
+                <span className="text-right text-xs text-muted-foreground">{pl.blurb}</span>
+              </div>
+              <div className="grid grid-cols-1 gap-1">
+                {ms.filter((m) => m.t.pillar === pid).map(({ t, v }) => (
+                  <Link key={t.id} to={`/learn/${t.id}`} className="flex min-w-0 items-center gap-3 rounded-xl p-1.5 hover:bg-muted">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: `hsl(${t.hue} 70% 50% / .15)` }}><TopicIcon name={t.icon} className="h-5 w-5" style={{ color: `hsl(${t.hue} 65% 40%)` }} /></span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-medium">{t.name}</span>
+                      <span className="block truncate text-xs text-muted-foreground">{t.oneLiner}</span>
+                    </span>
+                    <Ring value={v} size={34} stroke={4} color={`hsl(${t.hue} 65% 45%)`} label={`${t.name} ${Math.round(v * 100)}%`} />
+                  </Link>
+                ))}
+                {pid === 'groups' && NOTES.map((n) => (
+                  <Link key={n.id} to={`/learn/${n.id}`} className="flex min-w-0 items-center gap-3 rounded-xl p-1.5 hover:bg-muted">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: `hsl(${n.hue} 70% 50% / .15)` }}><TopicIcon name={n.icon} className="h-5 w-5" style={{ color: `hsl(${n.hue} 65% 40%)` }} /></span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-medium">{n.name}</span>
+                      <span className="block truncate text-xs text-muted-foreground">Guideline links and the author's notes</span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </Card>
+          );
+        })}
+      </div>
+
+      <Card className="p-4">
+        <h2 className="mb-3 font-semibold">What changed lately</h2>
+        <ul className="grid gap-2 text-sm md:grid-cols-2">{CHANGED.map((c) => <li key={c} className="flex gap-2"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />{c}</li>)}</ul>
+        <Link to="/sources" className="mt-3 inline-flex items-center gap-1 text-sm text-primary">Sources and what was checked <ArrowRight className="h-3 w-3" /></Link>
       </Card>
     </div>
-  )
+  );
 }
