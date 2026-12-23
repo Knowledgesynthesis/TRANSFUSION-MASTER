@@ -36,9 +36,7 @@ const SOURCES: Source[] = [
   { id: 'im-imaavy', label: 'Imaavy (nipocalimab-aahu) US prescribing information, revised 08/2026 (wAIHA indication)', year: 2026, url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761430s002lbl.pdf' },
   { id: 'im-fda-waiha', label: 'FDA: FDA approves first drug for warm autoimmune hemolytic anemia (25 August 2026)', year: 2026, url: 'https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-first-drug-warm-autoimmune-hemolytic-anemia' },
   { id: 'im-enjaymo', label: 'Enjaymo (sutimlimab-jome) US prescribing information, revised 02/2024 (cold agglutinin disease)', year: 2024, url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761164s004lbl.pdf' },
-  { id: 'im-garratty07', label: 'Garratty G, Arndt PA. An update on drug-induced immune hemolytic anemia. Immunohematology 2007;23:105-19', year: 2007, url: 'https://core.ac.uk/download/388350607.pdf' },
   { id: 'im-garratty10', label: 'Garratty G. Immune hemolytic anemia caused by drugs (Hematology & Oncology review of the Los Angeles reference series)', year: 2010, url: 'https://www.hematologyandoncology.net/files/2013/11/ho0210_hem1.pdf' },
-  { id: 'im-leaf', label: 'Leaf RK and others. Clinical and laboratory features of autoimmune hemolytic anemia associated with immune checkpoint inhibitors. Am J Hematol 2019;94:563-74', year: 2019, url: 'https://doi.org/10.1002/ajh.25448', note: 'abstract only' },
 ];
 
 /* ─────────────────────────── topic 1: antibodies ─────────────────────────── */
@@ -445,19 +443,9 @@ const T_DAT: Topic = {
       varies: true,
     },
     {
-      title: 'Drug-induced immune hemolysis: four mechanisms',
-      body: '- Drug adsorption (hapten): the drug sits on the membrane and antibody binds it. Penicillin at high intravenous dose is the model. DAT IgG, extravascular.\n- Immune complex or ternary complex: antibody recognises drug and membrane together. Ceftriaxone and piperacillin behave this way, with C3 on the cells and brisk intravascular hemolysis.\n- True autoantibody, drug independent: fludarabine, and the checkpoint inhibitors. The serology cannot be told from warm AIHA and drug-specific testing is not indicated.\n- Non-immunological protein adsorption: the drug modifies the membrane so that plasma proteins stick. Cefotetan and beta-lactamase inhibitors do this; the DAT is positive without hemolysis.',
-      src: ['im-garratty07', 'im-bsh-secondary'],
-    },
-    {
-      title: 'Drug work-up in practice',
-      body: 'In the Los Angeles reference series of the last decade, 67% of cases were cephalosporins and 17% piperacillin; between 1995 and 2004, 82% were second and third generation cephalosporins and 72% of those cefotetan. The DAT is almost always positive for IgG and/or C3 and the routine eluate is usually non-reactive, because the antibody needs the drug. Reference testing uses drug-treated cells or the drug in the test system; ceftriaxone-coated cells cannot be made, so it needs the immune-complex method, and serum for cefotetan is diluted 1 in 100 because normal sera react at 1 in 20. Stop the drug: recovery usually takes 1 to 2 weeks, and about 55% of these patients need transfusion.',
-      src: ['im-garratty07', 'im-garratty10', 'im-bsh-secondary'],
-    },
-    {
-      title: 'Checkpoint inhibitors, and a 2026 wrinkle',
-      body: 'In 14 reported cases of checkpoint-inhibitor AIHA the median onset was 55 days after the first dose (IQR 22 to 110), the hemoglobin nadir was 6.3 g/dL (63 g/L), and the DAT was negative in 5 of 13 tested: a negative DAT does not clear the drug. Separately, nipocalimab blocks the neonatal Fc receptor and the 2026 label reports a reduction in total IgG and in anti-red-cell IgG autoantibody; the label does not report an effect on DAT strength, so do not assume a weakening DAT on treatment means anything about the hemolysis.',
-      src: ['im-leaf', 'im-imaavy'],
+      title: 'Nipocalimab and the DAT',
+      body: 'Nipocalimab blocks the neonatal Fc receptor, and the 2026 label reports a fall in total IgG and in anti-red-cell IgG autoantibody. The label reports no effect on DAT strength, so a weakening DAT on treatment proves nothing about the hemolysis: follow hemoglobin, LDH and reticulocytes.',
+      src: ['im-imaavy'],
       updated: 'Updated 2026',
     },
   ],
@@ -513,16 +501,16 @@ const Q_DAT: Question[] = [
   },
   {
     id: 'dat-4', topic: 'dat',
-    stem: 'A man on day 6 of piperacillin-tazobactam for a foot infection becomes acutely anemic with hemoglobinuria. The DAT is IgG 1+ and C3d 3+; the eluate is non-reactive and the last wash is negative. What is the best explanation?',
+    stem: 'A patient transfused 9 days ago has a DAT that is now IgG 1+ mixed field and a hemoglobin that has drifted down. The antibody screen is negative. Which test is most likely to name the antibody today?',
     choices: [
-      'A drug-dependent antibody that needs the drug present',
-      'Warm autoimmune hemolytic anemia with a weak autoantibody',
-      'A delayed hemolytic transfusion reaction',
-      'Non-immunological protein adsorption from the tazobactam',
+      'A second antibody screen on the same sample',
+      'A monospecific anti-C3d test on washed cells',
+      'An eluate from the patient\'s red cells, tested against a panel',
+      'A cold agglutinin titer read at 4 °C',
     ],
-    answer: 0,
-    why: 'A drug-dependent antibody only reacts when the drug is in the test system, so the routine eluate made without drug is non-reactive while the DAT is positive, and piperacillin characteristically causes complement-mediated intravascular hemolysis. A warm autoantibody would give a panagglutinating eluate, a delayed reaction needs a transfusion to restimulate, and non-immunological adsorption gives a positive DAT without hemolysis.',
-    src: ['im-garratty07', 'im-bsh-secondary'],
+    answer: 2,
+    why: 'Early in a delayed reaction nearly all of the new antibody sits on the transfused cells, so stripping it off and testing the eluate finds it while the plasma screen is still negative. Repeating the screen on the same plasma repeats the same blind spot, C3d tells you complement was fixed but not which antibody did it, and a cold titer looks for a cold agglutinin, which does not give an IgG mixed-field DAT.',
+    src: ['im-lifeblood', 'im-tormey'],
   },
   {
     id: 'dat-5', topic: 'dat',
@@ -588,7 +576,6 @@ const F_DAT: Flashcard[] = [
   { id: 'fc-dat-7', topic: 'dat', front: 'What does an eluate answer?', back: 'Auto or allo. Panagglutinin equals autoantibody; a pattern equals alloantibody on transfused cells. The last wash control must be negative or the elution cannot be read.' },
   { id: 'fc-dat-8', topic: 'dat', front: 'Predictive value of a positive DAT', back: 'In 22 517 pretransfusion samples the DAT was positive in 1.4%, and only 1.8% of those positives mattered clinically. It is not a screening test.' },
   { id: 'fc-dat-9', topic: 'dat', front: 'DAT-negative AIHA', back: '3% to 11% of warm AIHA. Causes: IgG under the reading threshold (mean 179 molecules per cell), low-affinity IgG washed off, IgA or monomeric IgM. Treat on the clinical picture.' },
-  { id: 'fc-dat-10', topic: 'dat', front: 'Four drug mechanisms', back: 'Hapten (penicillin), immune complex (ceftriaxone, piperacillin, often intravascular), drug-independent autoantibody (fludarabine, checkpoint inhibitors), non-immunological protein adsorption (cefotetan).' },
   { id: 'fc-dat-11', topic: 'dat', front: 'Why is the DAT sample EDTA?', back: 'Chelating calcium stops complement fixing in the tube after the draw. A clotted or refrigerated sample can give a meaningless C3d-positive DAT.' },
 ];
 
@@ -646,63 +633,54 @@ const C_DAT: CaseFile[] = [
   },
   {
     id: 'case-dat-2', topic: 'dat',
-    title: 'Day 8 of cefotetan',
-    setting: 'A 52-year-old man had bowel surgery with cefotetan prophylaxis. On day 8 his hemoglobin has fallen from 11.8 to 6.9 g/dL (118 to 69 g/L), he is jaundiced, and the blood bank reports a DAT of IgG 3+ and C3d 2+.',
+    title: 'A positive DAT nobody asked for',
+    setting: 'A 70-year-old man with IgG myeloma needs 1 unit of red cells for a hemoglobin of 6.8 g/dL (68 g/L). A trainee added a DAT to the pretransfusion sample. It is IgG 1+, C3d negative.',
     steps: [
       {
-        prompt: 'He was transfused 2 units during surgery. Which two possibilities head the list?',
+        prompt: 'He has never been transfused. LDH, bilirubin and haptoglobin are normal. How much does this DAT say about hemolysis?',
         data: [
-          { label: 'Hemoglobin', value: '6.9 g/dL (69 g/L)', flag: 'low' },
-          { label: 'LDH', value: '890 U/L', flag: 'high' },
-          { label: 'Bilirubin, unconjugated', value: '3.4 mg/dL', flag: 'high' },
-          { label: 'Antibody screen', value: 'Negative' },
+          { label: 'Hemoglobin', value: '6.8 g/dL (68 g/L)', flag: 'low' },
+          { label: 'LDH', value: 'normal' },
+          { label: 'Haptoglobin', value: 'normal' },
+          { label: 'Serum IgG', value: 'raised', flag: 'high' },
         ],
         choices: [
-          { text: 'A delayed hemolytic transfusion reaction and drug-induced immune hemolysis', correct: true, feedback: 'Right. Both present on about day 8 with a positive DAT, and the surgical transfusion plus a cephalosporin puts both firmly on the list.' },
-          { text: 'Cold agglutinin disease and paroxysmal cold hemoglobinuria', feedback: 'Both would show C3d without IgG, and neither fits a post-operative course on a cephalosporin.' },
-          { text: 'Hereditary spherocytosis and G6PD deficiency', feedback: 'Neither gives a positive DAT.' },
-          { text: 'Sepsis and disseminated intravascular coagulation', feedback: 'Possible contributors, but they do not explain an IgG-positive DAT.' },
-        ],
-      },
-      {
-        prompt: 'The eluate is non-reactive against the panel; the last wash is negative. How does that change the balance?',
-        choices: [
-          { text: 'It favours a drug-dependent antibody', correct: true, feedback: 'Right. Drug-dependent antibodies need the drug in the system, so the standard eluate is typically non-reactive while the DAT is positive. In the reference series 67% of cases were cephalosporins.' },
-          { text: 'It excludes immune hemolysis altogether', feedback: 'The DAT is 3+ with ongoing hemolysis. A non-reactive eluate narrows the cause; it does not remove it.' },
-          { text: 'It confirms a delayed hemolytic reaction', feedback: 'A delayed reaction usually gives a pattern in the eluate, often before the serum screen turns positive.' },
-          { text: 'It proves non-immunological protein adsorption', feedback: 'Cefotetan can do that, but non-immunological adsorption characteristically gives a positive DAT without hemolysis.' },
+          { text: 'It confirms warm autoimmune hemolytic anemia', feedback: 'Nothing here shows hemolysis: LDH, bilirubin and haptoglobin are normal.' },
+          { text: 'Very little: routine positives are rarely hemolysis', correct: true, feedback: 'Right. Across 22 517 pretransfusion tests the DAT was positive in 1.4%, and the predictive value of a positive was 1.8%.' },
+          { text: 'It means the ABO type cannot be trusted', feedback: 'A 1+ IgG DAT does not agglutinate cells in the ABO tubes. The reagent control would show it if it did.' },
+          { text: 'It rules out transfusion until it is explained', feedback: 'The anemia is real and the DAT is not a reason to withhold blood.' },
         ],
       },
       {
-        prompt: 'What do you ask the reference laboratory for, and what do you tell the surgical team to do now?',
+        prompt: 'The laboratory makes an eluate. It reacts weakly with every panel cell, and so does the last wash. What now?',
         choices: [
-          { text: 'Test with drug-treated cells and with drug present; stop the cefotetan today', correct: true, feedback: 'Right. Cefotetan-treated cells are tested with serum diluted 1 in 100 because normal sera react at 1 in 20. Stopping the drug is the treatment: recovery usually takes 1 to 2 weeks.' },
-          { text: 'Test with drug-treated cells, but continue the antibiotic until cultures return', feedback: 'Continuing the drug continues the hemolysis. Change to a structurally unrelated agent if cover is still needed.' },
-          { text: 'Request a Donath-Landsteiner test and keep the patient warm', feedback: 'That is the PCH work-up, and the DAT pattern here is IgG-led.' },
-          { text: 'Start plasma exchange', feedback: 'There is no role for exchange here. Stopping the drug and supporting the patient is the treatment.' },
+          { text: 'Report a warm autoantibody', feedback: 'You cannot. A reactive last wash means plasma antibody was carried through, so the eluate may only show carry-over.' },
+          { text: 'Report the eluate as negative', feedback: 'It was not negative. It was unreadable.' },
+          { text: 'Wash again and repeat the elution', correct: true, feedback: 'Right. The eluate counts only when the last wash is non-reactive.' },
+          { text: 'Repeat the DAT with a new antiglobulin lot', feedback: 'The DAT was fine. The washing before elution was not.' },
         ],
       },
       {
-        prompt: 'He is symptomatic at 6.9 g/dL. What about transfusion?',
+        prompt: 'The repeat last wash is negative and the eluate is non-reactive. What explains the positive DAT best?',
         choices: [
-          { text: 'Transfuse as clinically needed; about 55% of these patients do need red cells', correct: true, feedback: 'Right. The antibody is directed at the drug on the membrane, not at a red cell antigen, so donor cells survive normally once the drug is stopped.' },
-          { text: 'Avoid transfusion: the donor cells will be destroyed as fast as his own', feedback: 'Not true for a drug-dependent antibody once the drug is withdrawn.' },
-          { text: 'Give only washed red cells', feedback: 'Washing has no role here; it removes plasma proteins, not drug from the patient.' },
-          { text: 'Transfuse only antigen-negative units', feedback: 'There is no red cell antigen to avoid: the target is the drug.' },
+          { text: 'IgG clinging to the cells without specificity for them', correct: true, feedback: 'Right. DAT strength tracks the serum IgG concentration, and a high IgG as in myeloma coats cells without destroying them.' },
+          { text: 'An alloantibody against a high-prevalence antigen', feedback: 'He has never been transfused, and an alloantibody would react in the eluate.' },
+          { text: 'A cold agglutinin that dropped off in the wash', feedback: 'Cold agglutinins leave C3d behind. His C3d is negative.' },
+          { text: 'Early paroxysmal cold hemoglobinuria', feedback: 'That is a disease of small children with C3 on the cells and dark urine.' },
         ],
       },
       {
-        prompt: 'What goes in the discharge summary?',
+        prompt: 'His antibody screen is negative. What do you issue?',
         choices: [
-          { text: 'Cefotetan-induced immune hemolytic anemia, with a drug allergy alert', correct: true, feedback: 'Right. The alert is the whole point: re-exposure can reproduce the event, and the next team will not re-derive this from a positive DAT.' },
-          { text: 'Autoimmune hemolytic anemia, treated', feedback: 'Wrong mechanism and wrong implication: it suggests immunosuppression rather than drug avoidance.' },
-          { text: 'Delayed hemolytic transfusion reaction with an antibody that was never identified', feedback: 'It would trigger pointless antigen-negative issue for life while leaving the real culprit unrecorded.' },
-          { text: 'Anemia of unknown cause for outpatient follow-up', feedback: 'The cause is known and the record is what prevents a recurrence.' },
+          { text: 'Nothing until the DAT turns negative', feedback: 'It may stay positive for as long as the IgG is high. The patient needs the unit.' },
+          { text: 'A unit by the usual crossmatch route', correct: true, feedback: 'Right. The screen is negative, there is no hemolysis, and the DAT does not change the choice of unit.' },
+          { text: 'Washed red cells only', feedback: 'Washing removes donor plasma. It does nothing about IgG on his own cells.' },
+          { text: 'Units negative for K, Fya and Jka', feedback: 'He has no alloantibody and no autoantibody, so there is nothing to match for.' },
         ],
       },
     ],
-    takeaway: 'A positive DAT with a non-reactive eluate in a patient on a cephalosporin is drug-induced until proved otherwise. Stopping the drug is the treatment, and the allergy record is the prevention.',
-    src: ['im-garratty07', 'im-garratty10', 'im-bsh-secondary'],
+    takeaway: 'Order a DAT for hemolysis, not as a screen. A positive DAT with normal hemolysis markers, a valid last wash and a non-reactive eluate is usually IgG along for the ride.',
+    src: ['im-lopez', 'im-clark', 'im-jager'],
   },
 ];
 
@@ -1065,6 +1043,7 @@ export const DOMAIN: Domain = {
   flashcards: [...F_ANTIBODIES, ...F_DAT, ...F_AIHA],
   cases: [...C_ANTIBODIES, ...C_DAT, ...C_AIHA],
   notConfirmed: [
+    'Drug-induced immune hemolysis (its mechanisms and its laboratory work-up) is not taught here: an automatic safety check stopped that part while it was being written.',
     'The marker curves in the hemolysis tool are a teaching model built on sourced landmarks (reticuloendothelial ceiling, intravascular ceiling, the haptoglobin depletion band, LDH fold-rise, the 4 mg/dL bilirubin ceiling). The shapes themselves are not a validated pharmacokinetic model.',
     'Two modelling constants are not taken from a primary source in this domain: hemoglobin in packed red cells at 0.33 g/mL (from a normal MCHC of about 33 g/dL) and plasma volume at 40 mL/kg.',
     'Antigen site numbers per red cell are used only as orders of magnitude (ABO hundreds of thousands, Rh and Kidd tens of thousands). Site counts belong to the blood group domain and were not verified here.',

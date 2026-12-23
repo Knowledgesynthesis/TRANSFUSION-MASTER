@@ -628,7 +628,7 @@ function DatTree(): ReactElement {
       id="dat-tree"
       title="A positive DAT: what next"
       sub="Walk the work-up the way the laboratory does, from the monospecific pattern to the cause"
-      src={['im-jager', 'im-bsh-secondary', 'im-lopez', 'im-garratty07']}
+      src={['im-jager', 'im-bsh-secondary', 'im-lopez']}
       start="pattern"
       nodes={{
         pattern: {
@@ -646,7 +646,7 @@ function DatTree(): ReactElement {
           help: 'This single question splits alloantibody from autoantibody.',
           options: [
             { label: 'Yes, within 3 months', next: 'dhtr' },
-            { label: 'No', next: 'drug' },
+            { label: 'No', next: 'eluate' },
           ],
         },
         dhtr: {
@@ -654,16 +654,7 @@ function DatTree(): ReactElement {
           options: [
             { label: 'Yes, and the DAT is mixed field', result: { tone: 'stop', title: 'Delayed hemolytic transfusion reaction', body: 'An anamnestic response against an antigen on the transfused cells: 24 hours to 28 days after the transfusion, Kidd, Duffy, Kell and MNS leading the list. The eluate names the antibody when the serum screen is still negative. Report it, record the antibody for life, and issue antigen-negative units from now on.', src: ['im-lifeblood', 'im-tormey'] } },
             { label: 'No hemolysis, DAT weak, eluate non-reactive', result: { tone: 'info', title: 'Serological reaction only, or passenger IgG', body: 'A positive DAT with a non-reactive eluate is common and usually means nothing: cytophilic IgG, a high serum IgG, or passively transfused plasma antibody. Across 22 517 pretransfusion tests the DAT was positive in 1.4% and the predictive value of a positive was 1.8%. Do not start an autoimmune work-up on this alone.', src: ['im-lopez', 'im-clark'] } },
-            { label: 'Hemolysis but no new antibody and the eluate reacts with everything', next: 'drug' },
-          ],
-        },
-        drug: {
-          q: 'Any of cefotetan, ceftriaxone, piperacillin, penicillin, fludarabine or a checkpoint inhibitor?',
-          help: 'Between 1995 and 2004, 82% of drug-induced immune hemolytic anemia came from second and third generation cephalosporins, 72% of those from cefotetan.',
-          options: [
-            { label: 'Yes, a cephalosporin or piperacillin', result: { tone: 'stop', title: 'Drug-dependent antibody', body: 'The DAT is almost always positive for IgG and/or C3 and the routine eluate is usually non-reactive, because the antibody needs the drug to be present. Reference testing uses drug-treated cells, or the drug in the test system: ceftriaxone-coated cells cannot be made, so it needs the immune-complex method. Stop the drug; recovery usually takes 1-2 weeks. About 55% of these patients need transfusion.', src: ['im-garratty07', 'im-bsh-secondary'] } },
-            { label: 'Yes, fludarabine or a checkpoint inhibitor', result: { tone: 'warn', title: 'Drug-independent autoantibody', body: 'These drugs push the immune system into making a true warm autoantibody: the serology is indistinguishable from warm AIHA and drug-specific serology is not indicated. With checkpoint inhibitors the median onset was 55 days and the DAT was negative in 5 of 13 patients, so a negative DAT does not clear the drug.', src: ['im-bsh-secondary', 'im-leaf'] } },
-            { label: 'No relevant drug', next: 'eluate' },
+            { label: 'Hemolysis but no new antibody and the eluate reacts with everything', next: 'eluate' },
           ],
         },
         eluate: {
