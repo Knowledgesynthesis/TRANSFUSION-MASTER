@@ -1,49 +1,49 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
-import { Layout } from './components/Layout'
-import { Home } from './pages/Home'
-import { Settings } from './pages/Settings'
-import { Foundations } from './pages/modules/Foundations'
-import { PreTransfusion } from './pages/modules/PreTransfusion'
-import { Components } from './pages/modules/Components'
-import { Compatibility } from './pages/modules/Compatibility'
-import { Reactions } from './pages/modules/Reactions'
-import { Pediatrics } from './pages/modules/Pediatrics'
-import { Apheresis } from './pages/modules/Apheresis'
-import { Donor } from './pages/modules/Donor'
-import { Hemovigilance } from './pages/modules/Hemovigilance'
-import { Cases } from './pages/modules/Cases'
-import { Assessment } from './pages/Assessment'
-import { ABOCompatibility } from './pages/tools/ABOCompatibility'
-import { AntibodyScreen } from './pages/tools/AntibodyScreen'
-import { ReactionClassifier } from './pages/tools/ReactionClassifier'
-import { ProductSelector } from './pages/tools/ProductSelector'
+import { lazy, Suspense } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { Shell } from '@/components/layout/Shell';
+import Home from '@/pages/Home';
 
-function App() {
+const Learn = lazy(() => import('@/pages/Learn'));
+const LearnTopic = lazy(() => import('@/pages/LearnTopic'));
+const Cases = lazy(() => import('@/pages/Cases'));
+const CasePage = lazy(() => import('@/pages/CasePage'));
+const Practice = lazy(() => import('@/pages/Practice'));
+const Flashcards = lazy(() => import('@/pages/Flashcards'));
+const Formulas = lazy(() => import('@/pages/Formulas'));
+const Sources = lazy(() => import('@/pages/Sources'));
+const NotFound = lazy(() => import('@/pages/NotFound'));
+
+const OLD: [string, string][] = [
+  ['/foundations', '/learn/abo'], ['/pretransfusion', '/learn/sample-id'], ['/components', '/learn/red-cells'], ['/compatibility', '/learn/abo'],
+  ['/reactions', '/learn/rx-workup'], ['/pediatrics', '/learn/neo-testing'], ['/apheresis', '/learn/aph-basics'], ['/donor', '/learn/donor-elig'],
+  ['/hemovigilance', '/learn/quality'], ['/tools/abo-compatibility', '/learn/abo'], ['/tools/antibody-screen', '/learn/screen-xm'],
+  ['/tools/reaction-classifier', '/learn/rx-workup'], ['/tools/product-selector', '/learn/modifications'], ['/assessment', '/practice'], ['/settings', '/sources'],
+];
+
+export default function App() {
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="settings" element={<Settings />} />
-          <Route path="foundations" element={<Foundations />} />
-          <Route path="pretransfusion" element={<PreTransfusion />} />
-          <Route path="components" element={<Components />} />
-          <Route path="compatibility" element={<Compatibility />} />
-          <Route path="reactions" element={<Reactions />} />
-          <Route path="pediatrics" element={<Pediatrics />} />
-          <Route path="apheresis" element={<Apheresis />} />
-          <Route path="donor" element={<Donor />} />
-          <Route path="hemovigilance" element={<Hemovigilance />} />
-          <Route path="cases" element={<Cases />} />
-          <Route path="assessment" element={<Assessment />} />
-          <Route path="tools/abo-compatibility" element={<ABOCompatibility />} />
-          <Route path="tools/antibody-screen" element={<AntibodyScreen />} />
-          <Route path="tools/reaction-classifier" element={<ReactionClassifier />} />
-          <Route path="tools/product-selector" element={<ProductSelector />} />
-        </Route>
-      </Routes>
-    </Router>
-  )
+    <BrowserRouter>
+      <Shell>
+        <Suspense fallback={<div className="py-20 text-center text-muted-foreground">Loading…</div>}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/learn" element={<Learn />} />
+            <Route path="/learn/:id" element={<LearnTopic />} />
+            <Route path="/cases" element={<Cases />} />
+            <Route path="/cases/:id" element={<CasePage />} />
+            <Route path="/practice" element={<Practice />} />
+            <Route path="/flashcards" element={<Flashcards />} />
+            <Route path="/formulas" element={<Formulas />} />
+            <Route path="/sources" element={<Sources />} />
+            {/* links from the first version of the app */}
+            {OLD.flatMap(([from, to]) => [
+              <Route key={from} path={from} element={<Navigate to={to} replace />} />,
+              <Route key={from + '/*'} path={from + '/*'} element={<Navigate to={to} replace />} />,
+            ])}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </Shell>
+    </BrowserRouter>
+  );
 }
-
-export default App
