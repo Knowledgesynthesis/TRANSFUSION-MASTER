@@ -1,147 +1,46 @@
 # Transfusion Master
 
-A comprehensive educational platform for transfusion medicine, designed for pathology residents, hematology-pathology fellows, and transfusion medicine fellows.
+Transfusion medicine from the donor to the bedside, built for pathology and transfusion medicine trainees, pediatricians, internists, anesthesiologists, surgeons, emergency physicians, nurses and blood bank staff. Every threshold, dose, criterion and rate was checked in December 2026 against the regulation, guideline, label, protocol or trial it comes from, and every fact on the site links to its source.
 
-## Features
+Live: https://transfusion-master.vercel.app
 
-### 10 Comprehensive Learning Modules
+## What is in it
 
-1. **Foundations of Immunohematology** - RBC antigens, antibody types, DAT/IAT
-2. **Pre-Transfusion Testing** - Type & screen, antibody identification, crossmatch logic
-3. **Blood Components & Modifications** - PRBCs, platelets, plasma, irradiated, washed, CMV-safe
-4. **Compatibility & Special Matching** - ABO/Rh compatibility, extended matching
-5. **Transfusion Reactions** (Core) - AHTR, FNHTR, TRALI, TACO, DHTR, TA-GVHD
-6. **Pediatric & Neonatal Transfusion** - HDFN, exchange transfusion, neonatal products
-7. **Apheresis** - Therapeutic plasma exchange, red cell exchange, TTP
-8. **Donor Screening** - Eligibility criteria, infectious disease testing, NAT
-9. **Hemovigilance & Quality Systems** - Error prevention, reaction reporting, QA
-10. **Integrated Transfusion Cases** - Full decision-making scenarios
+46 topics in 11 groups, 163 interactive tools, 367 board-style questions, 92 branching cases and 505 flashcards, over 537 sources.
 
-### 4 Interactive Tools
+- **Blood groups and antibodies** — build an ABO antigen sugar by sugar, decode an Rh phenotype into a probable genotype, tour the other systems on a drawn membrane, watch complement and macrophages destroy cells, run an antiglobulin test step by step and break it on purpose, and work out what to transfuse in autoimmune hemolysis.
+- **Pretransfusion testing** — the sample and wrong blood in tube, ABO and RhD typing with its discrepancies, the screen and the crossmatch, emergency issue minute by minute, an 11-cell antibody panel with real homozygous-aware rule-out logic and a live Fisher probability, enzyme and adsorption work-ups, anti-CD38 interference, genotyping and the rare donor search.
+- **Blood products** — spin a whole blood unit into its components, follow the storage lesion day by day, test a seeded platelet unit against each bacterial strategy, read factor levels by hours after thawing, and pick the modifications a patient actually needs.
+- **When to transfuse** — hemoglobin and platelet thresholds with the trial behind each one, oxygen delivery, corrected count increment and refractoriness, HLA-selected units, and why plasma does not fix a mildly raised INR.
+- **Bleeding and blood management** — run a massive transfusion minute by minute in an adult, a child or a mother, generate viscoelastic tracings from the defect that caused them, and plan preoperative anemia, cell salvage and blood loss.
+- **Transfusion reactions** — an engine that ranks the surveillance categories from what you enter, acute hemolysis in slow motion, fever against sepsis, allergy by sign, the current lung injury and overload definitions where the two often cannot be separated, delayed hemolysis and hyperhemolysis, graft-versus-host disease and purpura.
+- **Newborns and children** — compatibility testing in the first four months, aliquots and donor exposures, potassium loads, the TOP and ETTNO thresholds side by side, exchange and intrauterine transfusion arithmetic, and pediatric dosing and massive transfusion.
+- **Pregnancy and the fetus** — alloimmunization from booking to the newborn, immune globulin decisions and vial arithmetic off a drawn acid-elution field, and alloimmune thrombocytopenia.
+- **Special patients** — sickle cell disease with viscosity and exchange, thalassemia with 15 years of iron loading and chelation, and the transfusion phases of transplantation.
+- **Apheresis** — the circuit, removal kinetics, thrombotic thrombocytopenic purpura from score to stopping rule, the indications by category and grade, red cell exchange and cell collection.
+- **Donors, bedside and quality** — eligibility and deferral with the regulation and the date, window periods and residual risk, the bedside check with seeded mismatches, and the reporting clock.
 
-- **ABO Compatibility Simulator** - Explore RBC/plasma compatibility patterns
-- **Antibody Screen Interpreter** - Understand antibody screening patterns
-- **Reaction Classifier** - Identify transfusion reaction types
-- **Product Selector** - Choose appropriate product modifications
-
-### Assessment System
-
-- 10-question comprehensive quiz
-- Session-only scoring with immediate feedback
-- Detailed explanations for each answer
-- No data tracking or persistence
-
-### Key Characteristics
-
-✅ **Mobile-First Design** - Optimized for smartphones and tablets
-✅ **Dark Mode Default** - Easy on the eyes for extended study sessions
-✅ **Offline-Capable** - Progressive Web App with Service Worker
-✅ **Zero Tracking** - No user accounts, no data collection, session-only
-✅ **Educational Focus** - Synthetic data only, not for clinical use
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 16+ and npm
-
-### Installation
+## Running it
 
 ```bash
-# Install dependencies
 npm install
+npm run dev      # http://localhost:5173
+npm run build    # type check, content check, then build
 ```
 
-### Development
+`npm run check` runs the content integrity check on its own: it verifies that every fact, question, case and flashcard carries a known source, that no answer index is out of range, that every tool key is placed on a topic, and that every clinical formula reproduces its hand-worked value. The build fails if any of that is wrong.
 
-```bash
-# Start development server
-npm run dev
-```
-
-Visit `http://localhost:5173` in your browser.
-
-### Build for Production
-
-```bash
-# Build the app
-npm run build
-
-# Preview production build
-npm run preview
-```
-
-## Tech Stack
-
-- **React 18** - UI framework
-- **TypeScript** - Type safety
-- **Vite** - Build tool and dev server
-- **Tailwind CSS** - Styling
-- **React Router** - Navigation
-- **Zustand** - State management (session-only)
-- **Vite PWA** - Offline support
-
-## Project Structure
+## How the content is organised
 
 ```
-src/
-├── components/       # Reusable UI components
-│   ├── ui/          # Base UI components (Button, Card, etc.)
-│   └── Layout.tsx   # Main app layout
-├── pages/           # Page components
-│   ├── modules/     # 10 educational modules
-│   ├── tools/       # 4 interactive tools
-│   ├── Home.tsx     # Landing page
-│   ├── Settings.tsx # Settings page
-│   └── Assessment.tsx # Quiz page
-├── store/           # Zustand stores
-│   ├── useThemeStore.ts      # Dark/light mode
-│   └── useAssessmentStore.ts # Session-only quiz state
-├── lib/             # Utilities
-├── App.tsx          # Main app component
-├── main.tsx         # Entry point
-└── index.css        # Global styles
+src/content/domains/*.ts   facts, questions, flashcards, cases and sources, by subject
+src/components/tools/*.tsx  the interactive tools, keyed by the ids topics refer to
+src/lib/clinical/*.ts       the pure functions behind them, each with self-tests
+scripts/check-content.ts    the integrity check run before every build
 ```
 
-## Important Disclaimers
+Progress is kept in the browser only and never leaves the device. The site works offline after the first visit.
 
-⚠️ **Educational Use Only** - This application is designed exclusively for educational purposes and is NOT intended for medical decision-making or patient care.
+## What is not here
 
-⚠️ **Synthetic Data Only** - All cases and scenarios use synthetic data. No real patient information is used or should be entered.
-
-⚠️ **No Clinical Recommendations** - This app does not provide clinical recommendations, dosing information, or treatment protocols.
-
-⚠️ **Session-Only Data** - No user data, scores, or progress is stored, tracked, or transmitted. All data is session-only and cleared when you close the application.
-
-⚠️ **Consult Current Guidelines** - Always refer to current AABB standards, CAP guidelines, FDA recommendations, and institutional policies.
-
-## Learning Objectives
-
-After completing this course, learners should be able to:
-
-- Understand ABO/Rh and antigen-antibody principles
-- Perform and interpret type-and-screen and crossmatch logic
-- Recognize and classify transfusion reactions
-- Select appropriate blood components and modifications
-- Navigate transfusion algorithms and decision-making pathways
-- Understand apheresis indications and procedures
-
-## Browser Support
-
-Modern browsers with ES2020 support:
-- Chrome/Edge 90+
-- Firefox 88+
-- Safari 14+
-
-## License
-
-This is an educational project. All content is for educational purposes only.
-
-## Credits
-
-Built with excellence and attention to detail for pathology residents and transfusion medicine fellows.
-
----
-
-**Version:** 1.0.0
-**Last Updated:** 2024
+Drug-induced immune hemolysis and the variant-level detail of blood group genotyping were left out: an automatic safety check stopped both sections while they were being written. The diseases themselves, and treatment beyond the transfusion decision, belong to the sister sites, which are linked from the topics that touch them. Items that could not be confirmed in full primary text are listed openly on the Sources page.

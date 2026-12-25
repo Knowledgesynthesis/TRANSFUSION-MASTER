@@ -11,11 +11,11 @@ export default defineConfig({
       injectRegister: null, // registered in UpdateBanner via useRegisterSW
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'MicroPath Master',
-        short_name: 'MicroPath',
-        description: 'Clinical microbiology from specimen to report: Gram and acid-fast stains, plate and colony reading, identification pathways, mycobacteria, fungi, parasites, viruses and molecular tests, susceptibility testing and resistance, reporting rules, infection control and stewardship. Interactive and checked against primary sources.',
-        theme_color: '#0e7490',
-        background_color: '#0b1220',
+        name: 'Transfusion Master',
+        short_name: 'Transfusion',
+        description: 'Transfusion medicine from the donor to the bedside: blood groups and antibodies, pretransfusion testing and antibody panels, products and modifications, thresholds from the trials, massive transfusion, reactions, newborns and children, pregnancy, special patients, apheresis, and donor and quality systems. Interactive and checked against primary sources.',
+        theme_color: '#9f1239',
+        background_color: '#1c0a10',
         display: 'standalone',
         start_url: '/',
         icons: [

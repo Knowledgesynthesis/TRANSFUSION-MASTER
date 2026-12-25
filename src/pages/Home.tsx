@@ -11,16 +11,16 @@ import { Ring } from '@/components/ui/Ring';
 import { TopicIcon } from '@/components/ui/TopicIcon';
 
 const CHANGED: string[] = [
-  'Breakpoints move: EUCAST now reads I as "susceptible, increased exposure" rather than intermediate, and the ciprofloxacin breakpoint for Pseudomonas aeruginosa fell, so an MIC of 0.5 mg/L is no longer susceptible.',
-  'Methicillin resistance is called from cefoxitin, not oxacillin, and methicillin-resistant Staphylococcus aureus resists every beta-lactam except ceftaroline and ceftobiprole.',
-  'Tuberculosis resistance follows the 2021 definitions: pre-extensively drug-resistant adds fluoroquinolone resistance and extensively drug-resistant adds a Group A drug, with injectable agents gone from the definition. Xpert MTB/RIF Ultra answers in under 80 minutes and reports a trace result.',
-  'Candidozyma auris needs a single room with contact precautions for the whole stay and a disinfectant with a claim against it, because quaternary ammonium products fail. Older identification systems misname it.',
-  'Histoplasma is no longer a river-valley organism: CDC maps put it above threshold in nearly every state, and the same holds for Blastomyces and Coccidioides.',
-  'Cryptococcal antigen on serum or cerebrospinal fluid has replaced India ink, which misses up to a seventh of cases.',
-  'Clostridioides difficile is tested only on unformed stool, through a multistep algorithm, with no repeat inside 7 days and no testing under a year of age, where carriage is common.',
-  'Congenital cytomegalovirus is proven only by saliva or urine testing inside the first 21 days of life, with a positive saliva result confirmed on urine.',
-  'Syndromic panels need reading, not trusting: the meningitis and encephalitis panel misses targets that culture finds, and the gastrointestinal panel reports organisms that still have to be cultured for public health.',
-  'The FDA rule that would have regulated laboratory-developed tests was vacated in 2025, so verification and validation stay with the laboratory.',
+  'Lung injury and overload are no longer separated by blood pressure and natriuretic peptide. The 2019 definitions give TRALI type I and type II, and a TRALI/TACO category for the cases where the two cannot be told apart; overload is judged on three or more criteria within 12 hours of the end of the transfusion.',
+  'Red cell thresholds moved apart by population: 7 g/dL in most hospital patients, 7.5 in cardiac surgery, 8 in orthopedic surgery and cardiovascular disease, and 10 after myocardial infarction, where the 2023 and 2025 guidelines part company with the single number the old app taught.',
+  'Platelet thresholds are no longer one ladder. The 2025 guideline keeps 10 x 10^9/L for prophylaxis, allows a central line at 20, and advises against platelets for intracranial hemorrhage on antiplatelet drugs.',
+  'Delayed hemolysis runs from 24 hours to 28 days, not 3 to 14 days, and graft-versus-host disease from 2 days to 6 weeks. Surveillance stopped collecting both in 2026, but the definitions still decide what you call the case.',
+  'Donor rules were rewritten between 2020 and 2026: three months after a tattoo or a transfusion rather than a year, individual risk assessment in place of the old blanket questions, most variant CJD deferrals withdrawn, Zika testing withdrawn, and babesiosis a two-year deferral with licensed testing in part of the country.',
+  'A fatality is reported to the FDA as soon as possible with a written report inside 7 days. There is no 7-day report for a non-fatal serious event, which is where the old app had it.',
+  'Weak D types 1, 2, 3, 4.0 and 4.1 are managed as RhD positive once genotyping has named the type, which keeps immune globulin and D-negative units for the patients who need them.',
+  'Platelets are now protected against bacteria by large-volume delayed sampling, pathogen reduction or rapid testing, and may be stored cold for up to 14 days for actively bleeding patients.',
+  'Anti-CD38 drugs make every antibody screen positive for up to six months, so the baseline phenotype or genotype has to be drawn before the first dose.',
+  'Thrombotic thrombocytopenic purpura is no longer plasma exchange alone: steroids, caplacizumab and rituximab go with it, and congenital disease is treated with recombinant ADAMTS13 instead of exchange.',
 ];
 
 export default function Home() {
@@ -36,8 +36,8 @@ export default function Home() {
         <div className="absolute -right-12 -top-12 h-52 w-52 rounded-full bg-primary/10" />
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
           <div className="min-w-0 flex-1">
-            <h1 className="text-3xl font-bold tracking-tight">MicroPath Master</h1>
-            <p className="mt-2 max-w-xl text-muted-foreground">Clinical microbiology from the specimen to the report: stain a mixed smear and watch the cell walls decide, read plates drawn to scale with a ruler and a light, walk the identification trees from catalase to MALDI, grade acid-fast smears, measure eggs and read a malaria film, follow a yeast or a mould to its species, read MIC panels and zone diameters against named breakpoints, name the resistance mechanism behind a pattern, build the report the laboratory releases, and decide contaminant, colonizer or pathogen by specimen. Every number links to its source.</p>
+            <h1 className="text-3xl font-bold tracking-tight">Transfusion Master</h1>
+            <p className="mt-2 max-w-xl text-muted-foreground">Transfusion medicine from the donor to the bedside: build an ABO antigen sugar by sugar, read tube and gel reactions at every grade, work an 11-cell antibody panel with real rule-out logic, choose the unit a patient actually needs, set a threshold from the trial that produced it, run a massive transfusion minute by minute, tell overload from lung injury on the current criteria, work out an exchange volume for a newborn, and count vials of immune globulin off a drawn acid-elution field. Every number links to its source.</p>
             <div className="mt-4 flex flex-wrap gap-2">
               <Link to={`/learn/${next.id}`} className="inline-flex items-center gap-1 rounded-xl bg-primary px-4 py-2 font-medium text-primary-foreground">{overall > 0 ? 'Continue' : 'Start'}: {next.name} <ArrowRight className="h-4 w-4" /></Link>
               <Link to="/practice" className="inline-flex items-center gap-1 rounded-xl border px-4 py-2 font-medium">Quiz me</Link>
